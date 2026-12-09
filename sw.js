@@ -1,12 +1,11 @@
-const V = 'rajab1448-v3';
-const CORE = ['./', 'index.html', 'app.css', 'app.js', 'content.js', 'manifest.webmanifest',
-  'noto-naskh.woff2', 'amiri-quran.woff2',
-  'icon-192.png', 'icon-512.png', 'maskable-512.png', 'apple-touch-icon.png', 'favicon-32.png'];
+const V = 'rajab1448-v4';
+const CORE = ['./', 'index.html', 'app.css', 'app.js', 'content.js', 'manifest.webmanifest', 'font-naskh.css', 'font-amiri.css'];
+const DATA = ['qn.json', 'q0.json', 'q1.json', 'q2.json', 'q3.json', 'q4.json', 'q5.json', 'q6.json', 'q7.json', 'q8.json', 'q9.json'];
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
     const c = await caches.open(V);
     await c.addAll(CORE);
-    try { await c.add('quran.json'); } catch (_) {}
+    for (const u of DATA) { try { await c.add(u); } catch (_) {} }
     self.skipWaiting();
   })());
 });
